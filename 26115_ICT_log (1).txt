@@ -116,7 +116,7 @@ Settings or values used: File name = 26115_ICT_log.txt
 Problems and fixes: [write any error you got, or write None]
 Result: Log file is done.
 
-----------------------------------------------------------------------
+-------------------------------------
 Task 13: Push work to GitHub
 ----------------------------------------------------------------------
 What I did: Uploaded exactly three files to my 26115_ICT_project repository. After that I opened the notebook on GitHub and scrolled through it to make sure no key is visible. I did not upload api_keys.txt.
