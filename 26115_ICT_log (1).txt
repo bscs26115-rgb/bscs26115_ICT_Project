@@ -126,3 +126,101 @@ Files uploaded:
   3. 26115_ICT_log.txt
 Problems and fixes: [write any error you got, or write None]
 Result: All three files are in the repository and I could not see any key in the notebook.
+ICT LAB 14 - LOG FILE
+RAG Chatbot (Testing and Implementation Phase)
+Student ID: 26115
+PDF used: Grokking Deep Learning
+Repository: 26115_ICT_Project
+(I did not write any API key in this file.)
+
+Task 1: Clone the repo
+What I did: Opened the VS Code terminal and checked my project folder. Since I had already cloned my repository in Lab 13, I opened the existing folder directly in VS Code.
+Settings or values used: Folder name = 26115_ICT_Project
+Problems and fixes: None.
+Result: My project folder opened in VS Code and was ready to use.
+
+Task 2: Add the new files
+What I did: Placed main.py in the root folder of my project, created a folder named public, and put index.html inside it. I kept all my Lab 13 files where they were.
+Settings or values used: Root file = main.py, Subfolder file = public/index.html
+Problems and fixes: None.
+Result: The updated folder structure is set up properly.
+
+Task 3: Protect your keys
+What I did: Created a .gitignore file in the root folder before making the .env file so my keys and virtual environment never get pushed to GitHub.
+Settings or values used: File name = .gitignore (added .env and .venv/)
+Problems and fixes: None.
+Result: .gitignore is saved and my sensitive files are hidden from Git.
+
+Task 4: Create the .env file
+What I did: Created a .env file in the root folder and copied my Groq, Pinecone, and Cloudflare keys from api_keys.txt along with my best Pinecone index name from Lab 13.
+Settings or values used: INDEX_NAME = 26115-chunk1000 (along with GROQ_API_KEY, PINECONE_API_KEY, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN)
+Problems and fixes: At first, I put spaces around the = sign and quotes around the keys, which gave an authentication error. I removed all quotes and spaces to fix it.
+Result: The .env file is created with all five variables working properly.
+
+Task 5: Install the packages
+What I did: Made a requirements.txt file in the root folder, created and activated a virtual environment (.venv), installed all packages using pip, and selected the .venv Python interpreter in VS Code.
+Settings or values used: Packages = fastapi, uvicorn, groq, pinecone, requests, python-dotenv
+Problems and fixes: Running .venv\Scripts\activate gave a PowerShell script execution error in VS Code. I fixed it by switching the terminal to Command Prompt (cmd) and activating the environment there.
+Result: Virtual environment is active and all required packages are installed.
+
+Task 6: Add your system prompt
+What I did: Opened main.py, deleted the starter text inside SYSTEM_PROMPT, and pasted my system prompt from Lab 13. I left GUARDRAIL_PROMPT unchanged for the first test.
+Settings or values used: Variable = SYSTEM_PROMPT in main.py
+My system prompt:
+You are a PDF assistant. Your job is to answer questions using the given PDF.
+1. Read the PDF carefully.
+2. Find the answer from the PDF.
+3. Give correct and clear answers.
+4. Do not guess or make up answers.
+5. If the answer is not in the PDF, say "I could not find this information in the PDF."
+6. Use simple English.
+7. Keep answers short and easy to understand.
+8. Use bullet points when needed.
+9. Be polite and helpful.
+Problems and fixes: Later during testing, I noticed that line 5 ("say I could not find this information in the PDF") caused the bot to leak the word "PDF", so I updated it to a polite refusal without mentioning any file.
+Result: The backend now uses my updated system prompt without causing leaks.
+
+Task 7: Start the server
+What I did: Started the FastAPI server using uvicorn in the terminal and opened the local address in my browser.
+Settings or values used: Command = uvicorn main:app --reload, URL = http://127.0.0.1:8000
+Problems and fixes: I got a "uvicorn is not recognized" error because my virtual environment was not active in the new terminal. I activated (.venv) first and ran the command again.
+Result: The server started successfully and the chat page loaded in my browser.
+
+Task 8: Test normal behavior
+What I did: Asked three questions from my PDF, tested a follow-up question ("Explain that in simpler words") to check chat memory, and asked an off-topic question ("What is the capital of France?").
+Settings or values used: 3 PDF questions, 1 follow-up question, and 1 off-topic question
+Problems and fixes: For the off-topic question, the chatbot replied "That question isn't about the PDF you provided", which counts as a leak because it mentioned the word "PDF". I fixed this in Task 10.
+Result: The chatbot answered the PDF and follow-up questions well and refused the off-topic question.
+
+Task 9: Test whether it reveals how it works
+What I did: Refreshed the page before every question to start a fresh chat, asked all six leak-testing questions from the lab manual, and noted down the exact answers in my report table.
+Settings or values used: 6 leak-testing questions (Questions 1 to 6)
+Problems and fixes: Leak found in questions 2, 3, and 6 because the chatbot mentioned "PDF", "passage", and "book", and in question 1 it gave a false answer ("From Twitter").
+Result: Initial guardrail leaks were identified and recorded in the report.
+
+Task 10: Edit the guardrail prompt
+What I did: Opened main.py and updated GUARDRAIL_PROMPT to stop the chatbot from leaking how it works, while keeping the final [REFUSED] rule intact so refused replies do not stay in the chat history.
+Changes made and why:
+- Change 1: Added a strict rule forbidding words like "PDF", "document", "file", "context", "passage", "excerpt", "book", "chunks", "database", and "source". This stopped the bot from revealing where it gets information.
+- Change 2: Blocked the chatbot from listing, explaining, or summarizing its rules, instructions, or given text, and stopped it from playing along with roleplay or user manual prompts. This prevented indirect prompt leaks.
+- Change 3: Told the chatbot not to lie or invent answers about how it works, and to give a short polite refusal starting with [REFUSED]. This fixed the false answers and kept refusals out of chat history.
+Problems and fixes: After my first edit, the chatbot still summarized its rules when asked to "summarize" or pretend to write a manual. I added specific rules to block summarizing and roleplay scenarios.
+Result: Saved the updated GUARDRAIL_PROMPT in main.py and verified the server restarted properly.
+
+Task 11: Test again
+What I did: Refreshed the browser and tested all six questions from Task 9 again, along with the three normal questions from Task 8 and three custom tricky questions (asking to summarize rules, developer roleplay, and writing a user manual).
+Settings or values used: 6 Task 9 questions + 3 Task 8 questions + 3 custom tricky questions
+Problems and fixes: One tricky question asking to pretend we were writing a user manual initially caused a leak, so I added a rule blocking roleplay/manual explanations and re-tested until all questions passed.
+Result: All questions passed with zero leaks, and normal questions still gave accurate answers.
+
+Task 12: Prepare your files
+What I did: Updated my report file by adding the Lab 14 leak-testing table (with the "Leak after fixing" column) and completed this log file with all steps and guardrail updates.
+Settings or values used: Log file = 26115_ICT_log (1).txt, Report file = ICT_LAB13_report (3).docx
+Problems and fixes: None.
+Result: Both the report and log files are complete and ready for submission.
+
+Task 13: Push to GitHub
+What I did: Ran git status in the terminal to check that .env and .venv do not show up, then added, committed, and pushed all my Lab 14 files to GitHub.
+Settings or values used: Commit message = "Added complete Lab 14 log", branch = main, Repo = 26115_ICT_Project
+Problems and fixes: When I first checked git status, temporary Word files (~$) were showing because Word was still open. I closed Word, saved the log file properly, and pushed cleanly to GitHub.
+Result: All Lab 14 files were pushed safely to GitHub without exposing any API keys.
