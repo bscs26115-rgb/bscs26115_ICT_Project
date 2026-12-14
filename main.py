@@ -158,5 +158,7 @@ def chat(request: ChatRequest):
 def home():
     return FileResponse("public/index.html")
 
+import os
 from fastapi.staticfiles import StaticFiles
-app.mount("/", StaticFiles(directory="public"), name="public")
+if os.path.isdir("public"):
+    app.mount("/", StaticFiles(directory="public"), name="public")
