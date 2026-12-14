@@ -157,3 +157,6 @@ def chat(request: ChatRequest):
 @app.get("/")
 def home():
     return FileResponse("public/index.html")
+
+from fastapi.staticfiles import StaticFiles
+app.mount("/", StaticFiles(directory="public"), name="public")
