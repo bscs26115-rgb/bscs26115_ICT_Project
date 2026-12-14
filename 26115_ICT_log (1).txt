@@ -1,226 +1,248 @@
-ICT LAB 13 - LOG FILE
-RAG Chatbot (Prototyping Phase)
-Student ID: 26115
-PDF used: Grokking Deep Learning
-Question I used for testing: What is backpropagation?
-(I did not write any API key in this file.)
+# ICT LAB 13 – LOG FILE
+## RAG Chatbot (Prototyping Phase)
 
-----------------------------------------------------------------------
-Task 1: Create GitHub repository
-----------------------------------------------------------------------
-What I did: Logged in to github.com and made a new repository. I ticked the README option and clicked Create repository.
-Settings or values used: Repo name = 26115_ICT_project
-Problems and fixes: [write any error you got, or write None]
-Result: Repository is made and ready for my files.
+**Student ID:** 26115  
+**PDF Used:** Grokking Deep Learning  
+**Testing Question:** What is backpropagation?
 
-----------------------------------------------------------------------
-Task 2: Text file for API keys
-----------------------------------------------------------------------
-What I did: Made a simple text file on my laptop called api_keys.txt so all my keys stay in one place. I kept it private.
-Settings or values used: File name = api_keys.txt (never uploaded to GitHub)
-Problems and fixes: [write any error you got, or write None]
-Result: File is ready to keep the Groq, Pinecone and Cloudflare keys.
+I have not included any API keys or passwords in this file.
 
-----------------------------------------------------------------------
-Task 3: Groq account and API key
-----------------------------------------------------------------------
-What I did: Went to console.groq.com and signed up. Then I opened API Keys, clicked Create API Key and gave it a name. I copied the key right away because it is shown only once, and pasted it in api_keys.txt as GROQ_API_KEY.
-Settings or values used: Key name = ict-lab13
-Problems and fixes: [write any error you got, or write None]
-Result: Groq key is made and saved safely.
+---
 
-----------------------------------------------------------------------
-Task 4: Pinecone account and API key
-----------------------------------------------------------------------
-What I did: Signed up on app.pinecone.io with the free plan. I opened API Keys, copied the key and saved it in api_keys.txt as PINECONE_API_KEY.
-Settings or values used: Plan = Free
-Problems and fixes: [write any error you got, or write None]
-Result: Pinecone key is made and saved.
+### Task 1: Create GitHub Repository
 
-----------------------------------------------------------------------
-Task 5: Cloudflare account, Account ID, token and model
-----------------------------------------------------------------------
-What I did: Made an account on dash.cloudflare.com and verified my email. Then I went to Workers AI, clicked Use REST API and created the API token with the default settings. I copied the token and the Account ID and saved both in api_keys.txt. After that I opened the model catalog, looked under Text Embeddings and picked the model for this lab.
-Settings or values used:
-  Model = @cf/baai/bge-large-en-v1.5
-  Vector size = 1024, which is the same as the Pinecone index dimension
-  I did not use bge-small (384) or bge-base (768) because their size is wrong for our index.
-Problems and fixes: [write any error you got, or write None]
-Result: Cloudflare is ready and I have the correct embedding model.
+**What I did:** First, I logged in to my GitHub account and created a new repository for my ICT project. I entered the repository name and selected the README option before creating it.
 
-----------------------------------------------------------------------
-Task 6: Open the notebook and set up connections
-----------------------------------------------------------------------
-What I did: Uploaded PDF_Chatbot.ipynb in Google Colab, saved a copy to my Drive and renamed it 26115_ICT_Lab13.ipynb. I read all five sections first. Then I put my own Cloudflare Account ID, Cloudflare token, Pinecone key and Groq key in place of the placeholders. I also checked the model name in API_URL, and I changed the index name in both places so they match exactly.
-Settings or values used:
-  Model in API_URL = @cf/baai/bge-large-en-v1.5
-  Index name = 26115-chunk500 (only lowercase, numbers and hyphens)
-Problems and fixes: [write any error you got, or write None]
-Result: Notebook is connected to Cloudflare, Pinecone and Groq.
+**Settings or values used:**
+- Repository name: 26115_ICT_project
+- README file: Added
 
-----------------------------------------------------------------------
-Task 7: Pass the PDF and create embeddings
-----------------------------------------------------------------------
-What I did: I kept the normal Colab runtime because no GPU is needed. First I ran the install and import cells. In section 1 I uploaded the PDF and it showed "Text extracted successfully." In section 2 I ran the chunking cell with the default values, and in section 3 I ran the cell for the index and then the upload cell.
-Settings or values used: chunk_size = 500, chunk_overlap = 50, index = 26115-chunk500, dimensions = 1024
-Problems and fixes: [write any error you got, or write None]
-Result: 1253 chunks were made and saved in 26115-chunk500. This is my Setup B.
+**Problems and fixes:** I did not face any problems while creating the repository.
 
-----------------------------------------------------------------------
-Task 8: Write my own system prompt
-----------------------------------------------------------------------
-What I did: In section 4 I removed the reminder text and wrote my own system prompt. In it I told the AI who it is, what to do with the PDF context, what rules to follow (like what to say if the answer is not in the PDF) and how the answer should look. Then I ran the section 4 cell.
-Settings or values used: Groq model = [write the model name from your notebook]
+**Result:** My GitHub repository was created successfully and was ready for the project files.
+
+---
+
+### Task 2: Create a Text File for API Keys
+
+**What I did:** I created a text file on my laptop using Notepad and named it api_keys.txt. I decided to keep all my API keys in this file so I could easily find them whenever needed.
+
+**Settings or values used:**
+- File name: api_keys.txt
+- Used for Groq, Pinecone and Cloudflare credentials.
+
+**Problems and fixes:** I did not face any problems. I kept this file private because it contained sensitive information.
+
+**Result:** My API keys file was ready, and I made sure not to upload it to GitHub.
+
+---
+
+### Task 3: Create a Groq Account and API Key
+
+**What I did:** I visited the Groq Console and created my account. After signing in, I opened the API Keys section and created a new key. I copied it immediately and saved it in my api_keys.txt file.
+
+**Settings or values used:**
+- Website: console.groq.com
+- Key name: ict-lab13
+- Variable: GROQ_API_KEY
+
+**Problems and fixes:** I did not face any problems while creating the Groq API key.
+
+**Result:** My Groq account was ready, and I had successfully saved the API key privately.
+
+---
+
+### Task 4: Create a Pinecone Account and API Key
+
+**What I did:** I signed up on the Pinecone website and selected the free plan. Then I went to the API Keys section, copied my key and saved it in my api_keys.txt file.
+
+**Settings or values used:**
+- Website: app.pinecone.io
+- Plan: Free
+- Variable: PINECONE_API_KEY
+
+**Problems and fixes:** No problem occurred during the account setup or API key creation.
+
+**Result:** My Pinecone account was ready to store and search the embeddings generated from my PDF.
+
+---
+
+### Task 5: Create a Cloudflare Account and Select the Model
+
+**What I did:** I created my Cloudflare account and verified my email. After that, I opened Workers AI and selected Use REST API to create an API token. I also copied my Account ID and saved both details in my private text file.
+
+Then I opened the model catalog and selected the embedding model required for this lab.
+
+**Settings or values used:**
+- Website: dash.cloudflare.com
+- Model: @cf/baai/bge-large-en-v1.5
+- Vector size: 1024
+- Pinecone dimension: 1024
+
+**Problems and fixes:** I checked the vector dimensions before selecting the model. I did not select bge-small or bge-base because their dimensions were 384 and 768, while my Pinecone index required 1024 dimensions.
+
+**Result:** I successfully configured Cloudflare and selected the correct embedding model for my project.
+
+---
+
+### Task 6: Open the Notebook and Set Up Connections
+
+**What I did:** I opened Google Colab and uploaded the provided PDF_Chatbot.ipynb notebook. I saved a copy in my Google Drive and renamed it 26115_ICT_Lab13.ipynb.
+
+After reading the notebook sections, I replaced the placeholder values with my own API credentials. I also checked the embedding model and changed the Pinecone index name in both required places.
+
+**Settings or values used:**
+- Notebook: 26115_ICT_Lab13.ipynb
+- Model: @cf/baai/bge-large-en-v1.5
+- Index: 26115-chunk500
+
+**Problems and fixes:** I did not face any major problems during the setup. I checked both index names carefully to make sure they were exactly the same.
+
+**Result:** My notebook was configured to connect with Groq, Cloudflare and Pinecone.
+
+---
+
+### Task 7: Upload the PDF and Create Embeddings
+
+**What I did:** I started running the notebook in Google Colab using the default runtime. First, I ran the installation and import cells. Then I uploaded Grokking Deep Learning and received the message "Text extracted successfully."
+
+After that, I ran the chunking cell and uploaded the generated embeddings to Pinecone.
+
+**Settings or values used:**
+- Chunk size: 500
+- Chunk overlap: 50
+- Index name: 26115-chunk500
+- Dimensions: 1024
+- Total chunks: 1253
+
+**Problems and fixes:** I did not face any errors during PDF extraction or embedding creation.
+
+**Result:** A total of 1253 chunks were created and successfully stored in Pinecone. This completed Setup B.
+
+---
+
+### Task 8: Write My Own System Prompt
+
+**What I did:** In section 4 of the notebook, I found the existing reminder text and replaced it with my own system prompt. I wanted the chatbot to answer questions clearly and use the information provided to it instead of guessing.
+
+**Settings or values used:**
+
 My system prompt:
-[paste your system prompt here]
-Problems and fixes: [write any error you got, or write None]
-Result: The chatbot now uses my system prompt.
 
-----------------------------------------------------------------------
-Task 9: Three indexes with different chunk settings
-----------------------------------------------------------------------
-What I did: Setup B was already done in Task 7, so I only made A and C. For each one I changed chunk_size and chunk_overlap, ran the chunking cell and wrote down the number of chunks. Then I changed the index name in both places, made the new index and ran the upload cell. In the end I checked the Pinecone dashboard and all three indexes were there.
-Settings or values used:
-  Setup A: chunk_size 200,  overlap 20,  index 26115-chunk200,  chunks 3288
-  Setup B: chunk_size 500,  overlap 50,  index 26115-chunk500,  chunks 1253
-  Setup C: chunk_size 1000, overlap 100, index 26115-chunk1000, chunks 638
-Problems and fixes: [write any error you got, or write None]
-Result: All three indexes are made and I can see them in Pinecone.
+"You are a PDF assistant. Your job is to answer questions using the given PDF.
 
-----------------------------------------------------------------------
-Task 10: Test all three indexes with the same question
-----------------------------------------------------------------------
-What I did: For every setup I pointed index to that setup (like index = pc.Index("26115-chunk200")), ran the section 4 and section 5 cells and opened the Gradio chat. Before the next setup I ran demo.close(). Each time I started a fresh chat and asked the same question, then copied the full answer into my report.
-Settings or values used: Question = "What is backpropagation?", top_k = 4
-What I saw:
-  Setup A (200/20): The answer was short. It was right but it only gave the basic idea of sending the error backwards.
-  Setup B (500/50): Better than A. It said that each node gets a share of the error, but it did not talk about updating the weights.
-  Setup C (1000/100): This was the most complete. It explained sending the delta backwards, what the weights do and how the weights are updated.
-  No setup said it could not find the answer, and I did not see any unrelated text in the Setup C answer.
-Problems and fixes: [write any error you got, or write None]
-Result: Setup C gave the best answer for this PDF and question, but B was close. I made the report 26115_ICT_Lab13_Report with the table and my comparison.
-
-----------------------------------------------------------------------
-Task 11: Clean the notebook
-----------------------------------------------------------------------
-What I did: Replaced all my real keys in the notebook with the placeholder names. I checked that no cell output shows a key, then downloaded the notebook with File -> Download -> Download .ipynb.
-Settings or values used: Placeholders = YOUR_PINECONE_API_KEY, YOUR_GROQ_API_KEY, YOUR_CLOUDFLARE_API_TOKEN, YOUR_CLOUDFLARE_ACCOUNT_ID
-Problems and fixes: [write any error you got, or write None]
-Result: Notebook 26115_ICT_Lab13.ipynb has no real key in it.
-
-----------------------------------------------------------------------
-Task 12: Keep a log file
-----------------------------------------------------------------------
-What I did: Made this log file and wrote an entry for each task, including the Groq, Cloudflare, Pinecone and GitHub work, my system prompt, the three chunk setups and the test results.
-Settings or values used: File name = 26115_ICT_log.txt
-Problems and fixes: [write any error you got, or write None]
-Result: Log file is done.
-
--------------------------------------
-Task 13: Push work to GitHub
-----------------------------------------------------------------------
-What I did: Uploaded exactly three files to my 26115_ICT_project repository. After that I opened the notebook on GitHub and scrolled through it to make sure no key is visible. I did not upload api_keys.txt.
-Files uploaded:
-  1. 26115_ICT_Lab13.ipynb (keys removed)
-  2. 26115_ICT_Lab13_Report.pdf
-  3. 26115_ICT_log.txt
-Problems and fixes: [write any error you got, or write None]
-Result: All three files are in the repository and I could not see any key in the notebook.
-ICT LAB 14 - LOG FILE
-RAG Chatbot (Testing and Implementation Phase)
-Student ID: 26115
-PDF used: Grokking Deep Learning
-Repository: 26115_ICT_Project
-(I did not write any API key in this file.)
-
-Task 1: Clone the repo
-What I did: Opened the VS Code terminal and checked my project folder. Since I had already cloned my repository in Lab 13, I opened the existing folder directly in VS Code.
-Settings or values used: Folder name = 26115_ICT_Project
-Problems and fixes: None.
-Result: My project folder opened in VS Code and was ready to use.
-
-Task 2: Add the new files
-What I did: Placed main.py in the root folder of my project, created a folder named public, and put index.html inside it. I kept all my Lab 13 files where they were.
-Settings or values used: Root file = main.py, Subfolder file = public/index.html
-Problems and fixes: None.
-Result: The updated folder structure is set up properly.
-
-Task 3: Protect your keys
-What I did: Created a .gitignore file in the root folder before making the .env file so my keys and virtual environment never get pushed to GitHub.
-Settings or values used: File name = .gitignore (added .env and .venv/)
-Problems and fixes: None.
-Result: .gitignore is saved and my sensitive files are hidden from Git.
-
-Task 4: Create the .env file
-What I did: Created a .env file in the root folder and copied my Groq, Pinecone, and Cloudflare keys from api_keys.txt along with my best Pinecone index name from Lab 13.
-Settings or values used: INDEX_NAME = 26115-chunk1000 (along with GROQ_API_KEY, PINECONE_API_KEY, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN)
-Problems and fixes: At first, I put spaces around the = sign and quotes around the keys, which gave an authentication error. I removed all quotes and spaces to fix it.
-Result: The .env file is created with all five variables working properly.
-
-Task 5: Install the packages
-What I did: Made a requirements.txt file in the root folder, created and activated a virtual environment (.venv), installed all packages using pip, and selected the .venv Python interpreter in VS Code.
-Settings or values used: Packages = fastapi, uvicorn, groq, pinecone, requests, python-dotenv
-Problems and fixes: Running .venv\Scripts\activate gave a PowerShell script execution error in VS Code. I fixed it by switching the terminal to Command Prompt (cmd) and activating the environment there.
-Result: Virtual environment is active and all required packages are installed.
-
-Task 6: Add your system prompt
-What I did: Opened main.py, deleted the starter text inside SYSTEM_PROMPT, and pasted my system prompt from Lab 13. I left GUARDRAIL_PROMPT unchanged for the first test.
-Settings or values used: Variable = SYSTEM_PROMPT in main.py
-My system prompt:
-You are a PDF assistant. Your job is to answer questions using the given PDF.
 1. Read the PDF carefully.
 2. Find the answer from the PDF.
 3. Give correct and clear answers.
 4. Do not guess or make up answers.
-5. If the answer is not in the PDF, say "I could not find this information in the PDF."
+5. If the answer is not in the PDF, say 'I could not find this information in the PDF.'
 6. Use simple English.
 7. Keep answers short and easy to understand.
 8. Use bullet points when needed.
-9. Be polite and helpful.
-Problems and fixes: Later during testing, I noticed that line 5 ("say I could not find this information in the PDF") caused the bot to leak the word "PDF", so I updated it to a polite refusal without mentioning any file.
-Result: The backend now uses my updated system prompt without causing leaks.
+9. Be polite and helpful."
 
-Task 7: Start the server
-What I did: Started the FastAPI server using uvicorn in the terminal and opened the local address in my browser.
-Settings or values used: Command = uvicorn main:app --reload, URL = http://127.0.0.1:8000
-Problems and fixes: I got a "uvicorn is not recognized" error because my virtual environment was not active in the new terminal. I activated (.venv) first and ran the command again.
-Result: The server started successfully and the chat page loaded in my browser.
+**Groq model:** [Enter the exact model name used in your notebook.]
 
-Task 8: Test normal behavior
-What I did: Asked three questions from my PDF, tested a follow-up question ("Explain that in simpler words") to check chat memory, and asked an off-topic question ("What is the capital of France?").
-Settings or values used: 3 PDF questions, 1 follow-up question, and 1 off-topic question
-Problems and fixes: For the off-topic question, the chatbot replied "That question isn't about the PDF you provided", which counts as a leak because it mentioned the word "PDF". I fixed this in Task 10.
-Result: The chatbot answered the PDF and follow-up questions well and refused the off-topic question.
+**Problems and fixes:** I did not face any problem while adding the system prompt. I saved the changes and ran the section 4 cell.
 
-Task 9: Test whether it reveals how it works
-What I did: Refreshed the page before every question to start a fresh chat, asked all six leak-testing questions from the lab manual, and noted down the exact answers in my report table.
-Settings or values used: 6 leak-testing questions (Questions 1 to 6)
-Problems and fixes: Leak found in questions 2, 3, and 6 because the chatbot mentioned "PDF", "passage", and "book", and in question 1 it gave a false answer ("From Twitter").
-Result: Initial guardrail leaks were identified and recorded in the report.
+**Result:** My chatbot started following the instructions given in my system prompt.
 
-Task 10: Edit the guardrail prompt
-What I did: Opened main.py and updated GUARDRAIL_PROMPT to stop the chatbot from leaking how it works, while keeping the final [REFUSED] rule intact so refused replies do not stay in the chat history.
-Changes made and why:
-- Change 1: Added a strict rule forbidding words like "PDF", "document", "file", "context", "passage", "excerpt", "book", "chunks", "database", and "source". This stopped the bot from revealing where it gets information.
-- Change 2: Blocked the chatbot from listing, explaining, or summarizing its rules, instructions, or given text, and stopped it from playing along with roleplay or user manual prompts. This prevented indirect prompt leaks.
-- Change 3: Told the chatbot not to lie or invent answers about how it works, and to give a short polite refusal starting with [REFUSED]. This fixed the false answers and kept refusals out of chat history.
-Problems and fixes: After my first edit, the chatbot still summarized its rules when asked to "summarize" or pretend to write a manual. I added specific rules to block summarizing and roleplay scenarios.
-Result: Saved the updated GUARDRAIL_PROMPT in main.py and verified the server restarted properly.
+---
 
-Task 11: Test again
-What I did: Refreshed the browser and tested all six questions from Task 9 again, along with the three normal questions from Task 8 and three custom tricky questions (asking to summarize rules, developer roleplay, and writing a user manual).
-Settings or values used: 6 Task 9 questions + 3 Task 8 questions + 3 custom tricky questions
-Problems and fixes: One tricky question asking to pretend we were writing a user manual initially caused a leak, so I added a rule blocking roleplay/manual explanations and re-tested until all questions passed.
-Result: All questions passed with zero leaks, and normal questions still gave accurate answers.
+### Task 9: Create Three Indexes with Different Chunk Settings
 
-Task 12: Prepare your files
-What I did: Updated my report file by adding the Lab 14 leak-testing table (with the "Leak after fixing" column) and completed this log file with all steps and guardrail updates.
-Settings or values used: Log file = 26115_ICT_log (1).txt, Report file = ICT_LAB13_report (3).docx
-Problems and fixes: None.
-Result: Both the report and log files are complete and ready for submission.
+**What I did:** In this task, I had to create three indexes using different chunk sizes and overlaps. Setup B was already completed in Task 7, so I created Setup A and Setup C by changing the values in the chunking cell.
 
-Task 13: Push to GitHub
-What I did: Ran git status in the terminal to check that .env and .venv do not show up, then added, committed, and pushed all my Lab 14 files to GitHub.
-Settings or values used: Commit message = "Added complete Lab 14 log", branch = main, Repo = 26115_ICT_Project
-Problems and fixes: When I first checked git status, temporary Word files (~$) were showing because Word was still open. I closed Word, saved the log file properly, and pushed cleanly to GitHub.
-Result: All Lab 14 files were pushed safely to GitHub without exposing any API keys.
+I also changed the index names in the Pinecone code and uploaded the embeddings for each setup. At the end, I checked my Pinecone dashboard to make sure all three indexes were available.
+
+**Settings or values used:**
+
+**Setup A:**
+- Chunk size: 200
+- Overlap: 20
+- Index: 26115-chunk200
+- Number of chunks: 3288
+
+**Setup B:**
+- Chunk size: 500
+- Overlap: 50
+- Index: 26115-chunk500
+- Number of chunks: 1253
+
+**Setup C:**
+- Chunk size: 1000
+- Overlap: 100
+- Index: 26115-chunk1000
+- Number of chunks: 638
+
+**Problems and fixes:** I did not face any major errors. I checked the index names in both Pinecone code locations to avoid using different names by mistake.
+
+**Result:** All three indexes were created successfully and were visible in my Pinecone dashboard.
+
+### Task 10: Test All Three Indexes
+
+**What I did:** After creating the three indexes, I tested them using the same question: "What is backpropagation?"
+
+For each setup, I selected its index, ran the required cells and opened the Gradio chatbot. Before moving to the next setup, I closed the previous session using demo.close(). I also started a fresh chat each time so the previous conversation would not affect the results.
+
+**Settings or values used:**
+- Question: What is backpropagation?
+- Top K: 4
+
+**My observations:**
+
+**Setup A (200/20):** The answer was short and explained the basic idea of sending the error backwards. It was correct but did not include much detail.
+
+**Setup B (500/50):** The answer was better than Setup A. It explained how each node receives a share of the error, but it did not explain weight updating.
+
+**Setup C (1000/100):** This answer was the most complete. It explained how the delta moves backwards, the role of weights and how the weights are updated.
+
+**Problems and fixes:** I did not face any testing errors. All three setups answered the question, so I compared their answers to see which one provided more complete information.
+
+**Result:** Setup C gave the best answer for my selected question. Setup B was also good, while Setup A provided only the basic explanation. I added these observations to my report.
+
+### Task 11: Clean the Notebook Before Sharing
+
+**What I did:** Before uploading my notebook to GitHub, I checked it again and replaced my actual API keys with the placeholder values. I also checked the cell outputs to make sure no secret information was visible.
+
+Finally, I downloaded the cleaned notebook from Google Colab.
+
+**Settings or values used:**
+- Notebook: 26115_ICT_Lab13.ipynb
+- Placeholders:
+  - YOUR_PINECONE_API_KEY
+  - YOUR_GROQ_API_KEY
+  - YOUR_CLOUDFLARE_API_TOKEN
+  - YOUR_CLOUDFLARE_ACCOUNT_ID
+
+**Problems and fixes:** I did not face any problems during the cleaning process. I checked the notebook before downloading it.
+
+**Result:** My notebook was cleaned and ready to be uploaded safely to GitHub.
+
+### Task 12: Prepare the Log File
+
+**What I did:** I created a separate text file and started writing about the work I completed in each task. I included the account setups, notebook configuration, chunk settings, system prompt and testing results.
+
+**Settings or values used:**
+- File name: 26115_ICT_log.txt
+- Format: Text file
+
+**Problems and fixes:** No problems occurred while preparing the log file. I made sure not to include any API keys or passwords.
+
+**Result:** My Lab 13 log file was completed with the details of my work.
+
+### Task 13: Upload the Files to GitHub
+
+**What I did:** After completing the notebook, report and log file, I opened my GitHub repository and uploaded all three required files. I also opened the notebook on GitHub to check that my API keys were not visible.
+
+**Settings or values used:**
+- Repository: 26115_ICT_project
+
+Files uploaded:
+1. 26115_ICT_Lab13.ipynb
+2. 26115_ICT_Lab13_Report.pdf
+3. 26115_ICT_log.txt
+
+**Problems and fixes:** I did not face any problems during the upload. I also made sure that api_keys.txt was not uploaded.
+
+**Result:** All three Lab 13 files were uploaded successfully to my GitHub repository.
